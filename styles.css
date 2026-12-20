@@ -1,0 +1,173 @@
+.qtype_factorlabel_chain,
+.qtype_factorlabel_answer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 0.35rem;
+}
+
+.qtype_factorlabel_given,
+.qtype_factorlabel_target,
+.qtype_factorlabel_sign,
+.qtype_factorlabel_finished {
+    font-size: 1.1rem;
+}
+
+.qtype_factorlabel_factor {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.qtype_factorlabel_factor[hidden] {
+    display: none;
+}
+
+.qtype_factorlabel_cell {
+    display: flex;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 0.35rem 0.1rem;
+    white-space: nowrap;
+}
+
+.qtype_factorlabel_cell[data-part="b"] {
+    border-top: 2px solid currentcolor;
+}
+
+/* At least 16px, or Safari on an iPad zooms in on the box. */
+.que .qtype_factorlabel input.form-control,
+.que .qtype_factorlabel select.form-select {
+    width: auto;
+    min-height: 2.75rem;
+    padding-left: 0.45rem;
+    font-size: max(1rem, 16px);
+}
+
+.que .qtype_factorlabel select.form-select {
+    padding-right: 1.6rem;
+    background-position: right 0.35rem center;
+}
+
+.que .qtype_factorlabel .qtype_factorlabel_cell input.form-control {
+    width: 5rem;
+    padding-right: 0.3rem;
+}
+
+.qtype_factorlabel_answer {
+    margin-top: 0.9rem;
+}
+
+.que .qtype_factorlabel .qtype_factorlabel_answer input.form-control {
+    width: 8rem;
+}
+
+.qtype_factorlabel .btn {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    color: inherit;
+}
+
+.qtype_factorlabel .btn-outline-secondary {
+    border-color: currentcolor;
+}
+
+.que .qtype_factorlabel .btn-link {
+    min-width: 2rem;
+    padding: 0;
+}
+
+.qtype_factorlabel .btn-link .icon {
+    margin: 0;
+}
+
+.qtype_factorlabel .btn-link[hidden] {
+    display: none;
+}
+
+/* The empty fraction after the last one. It does not have to be used. */
+.qtype_factorlabel_unused:not(:focus-within) {
+    opacity: 0.55;
+}
+
+.qtype_factorlabel_deck {
+    margin-bottom: 1.4rem;
+}
+
+.qtype_factorlabel_kind {
+    margin: 0.6rem 0 0.25rem;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.qtype_factorlabel_cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 0.4rem;
+}
+
+.qtype_factorlabel_cards .btn {
+    border-color: transparent;
+    background: color-mix(in srgb, currentcolor 9%, transparent);
+}
+
+.qtype_factorlabel_cards .btn:disabled {
+    background: none;
+    opacity: 0.35;
+}
+
+.qtype_factorlabel [data-action="flip"] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.5rem;
+    font-size: 1.1rem;
+}
+
+.qtype_factorlabel [data-action="flip"] .qtype_factorlabel_cell {
+    padding: 0.35rem 0.4rem;
+}
+
+.qtype_factorlabel_quantity {
+    white-space: nowrap;
+}
+
+.qtype_factorlabel_unit {
+    position: relative;
+    display: inline-block;
+}
+
+.qtype_factorlabel_cancelled::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 1px);
+    right: -0.15rem;
+    left: -0.15rem;
+    border-top: 2px solid #d3302f;
+    transform: rotate(-9deg);
+    pointer-events: none;
+}
+
+/* Keep the line off the arrow of the menu. */
+.qtype_factorlabel_cell .qtype_factorlabel_cancelled:has(select)::after {
+    right: 1.6rem;
+    left: 0.25rem;
+}
+
+.qtype_factorlabel_howto {
+    margin-bottom: 0.8rem;
+}
+
+.qtype_factorlabel_howto summary {
+    padding: 0.5rem 0;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.qtype_factorlabel_allright {
+    font-weight: bold;
+}
+
+.qtype_factorlabel_key {
+    font-family: monospace;
+}
