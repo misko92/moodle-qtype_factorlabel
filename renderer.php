@@ -13,6 +13,7 @@
 //
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
 /**
  * Renderer for the conversion setup question type.
  *
@@ -69,14 +70,16 @@ class qtype_factorlabel_renderer extends qtype_with_combined_feedback_renderer {
             $problem->path($problem->from, $problem->target)
         ))]);
         $box = ['type' => 'text', 'class' => 'form-control', 'autocomplete' => 'off', 'autocapitalize' => 'off',
-            'autocorrect' => 'off', 'spellcheck' => 'false', 'inputmode' => preg_match('/[a-z×]/iu', $written) ? 'text' : 'decimal'];
+            'autocorrect' => 'off', 'spellcheck' => 'false',
+            'inputmode' => preg_match('/[a-z×]/iu', $written) ? 'text' : 'decimal'];
         $used = array_key_last(problem::fractions($response)) ?? 0;
         $chain = html_writer::div($this->quantity($problem->giventext, $problem->from), 'qtype_factorlabel_given');
         for ($i = 1; $i <= problem::SLOTS; $i++) {
             $remove = html_writer::tag('button', $this->output->pix_icon('t/delete', ''), ['type' => 'button',
                 'data-action' => 'remove', 'class' => 'btn btn-link btn-sm', 'title' => $str('remove', $i),
                 'aria-label' => $str('remove', $i)]);
-            $fraction = $cards ? $this->card_fraction($qa, $response, $i) : $this->typed_fraction($qa, $response, $i, $problem, $box);
+            $fraction = $cards ? $this->card_fraction($qa, $response, $i)
+                : $this->typed_fraction($qa, $response, $i, $problem, $box);
             $chain .= html_writer::div(
                 html_writer::span('×', 'qtype_factorlabel_sign') . $fraction . $remove,
                 'qtype_factorlabel_factor',
@@ -106,7 +109,8 @@ class qtype_factorlabel_renderer extends qtype_with_combined_feedback_renderer {
         $id = html_writer::random_id('factorlabel');
         $this->page->requires->js_call_amd('qtype_factorlabel/chain', 'init', [$id]);
         return html_writer::div(
-            $howto . ($deck ? html_writer::div($deck, 'qtype_factorlabel_deck', ['role' => 'group', 'aria-label' => $str('deck')]) : '')
+            $howto . ($deck ? html_writer::div($deck, 'qtype_factorlabel_deck', ['role' => 'group', 'aria-label' => $str('deck')])
+                : '')
                 . html_writer::div($chain, 'qtype_factorlabel_chain', ['aria-live' => $cards ? 'polite' : 'off'])
                 . html_writer::div($answer, 'qtype_factorlabel_answer'),
             'qtype_factorlabel',
@@ -188,9 +192,11 @@ class qtype_factorlabel_renderer extends qtype_with_combined_feedback_renderer {
     protected function quantity(string $number, string $label, bool $cancelled = false): string {
         $number = $number === '' ? '?' : problem::prettynumber($number);
         $label = $label === '' ? '?' : problem::pretty($label);
-        return html_writer::span(html_writer::span(s($number), 'qtype_factorlabel_number') . ' '
+        return html_writer::span(
+            html_writer::span(s($number), 'qtype_factorlabel_number') . ' '
             . html_writer::span(s($label), 'qtype_factorlabel_unit' . ($cancelled ? ' qtype_factorlabel_cancelled' : '')),
-            'qtype_factorlabel_quantity');
+            'qtype_factorlabel_quantity'
+        );
     }
 
     /**
@@ -213,12 +219,21 @@ class qtype_factorlabel_renderer extends qtype_with_combined_feedback_renderer {
                 $cancelled["t$match"] = $cancelled["b$i"] = true;
             }
         }
-        $chain = html_writer::div($this->quantity($problem->giventext, $problem->from, isset($cancelled['t0'])), 'qtype_factorlabel_given');
+        $given = $this->quantity($problem->giventext, $problem->from, isset($cancelled['t0']));
+        $chain = html_writer::div($given, 'qtype_factorlabel_given');
         foreach ($fractions as $i => $f) {
             $chain .= html_writer::div(
                 html_writer::span('×', 'qtype_factorlabel_sign') . html_writer::div(
-                    html_writer::div($this->quantity($f[0], $f[1], isset($cancelled["t$i"])), 'qtype_factorlabel_cell', ['data-part' => 't'])
-                        . html_writer::div($this->quantity($f[2], $f[3], isset($cancelled["b$i"])), 'qtype_factorlabel_cell', ['data-part' => 'b']),
+                    html_writer::div(
+                        $this->quantity($f[0], $f[1], isset($cancelled["t$i"])),
+                        'qtype_factorlabel_cell',
+                        ['data-part' => 't']
+                    )
+                        . html_writer::div(
+                            $this->quantity($f[2], $f[3], isset($cancelled["b$i"])),
+                            'qtype_factorlabel_cell',
+                            ['data-part' => 'b']
+                        ),
                     'qtype_factorlabel_fraction'
                 ) . ($grade ? $this->feedback_image($grade['good'][$i] ? 1 : 0) : ''),
                 'qtype_factorlabel_factor'
@@ -229,7 +244,8 @@ class qtype_factorlabel_renderer extends qtype_with_combined_feedback_renderer {
                 . ($grade ? $this->feedback_image($grade['answer'] ? 1 : 0) : ''),
             'qtype_factorlabel_factor'
         );
-        return html_writer::div(html_writer::div($chain, 'qtype_factorlabel_chain'), 'qtype_factorlabel qtype_factorlabel_finished');
+        $chain = html_writer::div($chain, 'qtype_factorlabel_chain');
+        return html_writer::div($chain, 'qtype_factorlabel qtype_factorlabel_finished');
     }
 
     #[\Override]
@@ -243,8 +259,11 @@ class qtype_factorlabel_renderer extends qtype_with_combined_feedback_renderer {
             if (!$grade['codes'] && trim(strip_tags((string)$question->correctfeedback)) === '') {
                 $out = html_writer::div(get_string('allright', 'qtype_factorlabel'), 'qtype_factorlabel_allright');
             } else if ($question->showhints) {
-                $items = array_map(fn($c) => get_string('hint_' . $c['code'], 'qtype_factorlabel',
-                    array_map(fn($v) => s($v), $c['a'])), $grade['codes']);
+                $items = array_map(fn($c) => get_string(
+                    'hint_' . $c['code'],
+                    'qtype_factorlabel',
+                    array_map(fn($v) => s($v), $c['a'])
+                ), $grade['codes']);
                 $out = $items ? html_writer::alist($items, ['class' => 'qtype_factorlabel_hints']) : '';
             }
         }

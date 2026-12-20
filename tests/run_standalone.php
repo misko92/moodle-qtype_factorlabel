@@ -13,6 +13,7 @@
 //
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
 /**
  * Tests of the checking that need no Moodle: php tests/run_standalone.php.
  *
@@ -42,7 +43,7 @@ $check = function (string $name, $got, $want) use (&$passed, &$failed) {
     $failed++;
     echo "FAIL $name\n   got:  " . json_encode($got) . "\n   want: " . json_encode($want) . "\n";
 };
-// "1 mol H2 / 2.02 g H2, ..., 71" as a response.
+// Turns "1 mol H2 / 2.02 g H2, ..., 71" into a response.
 $respond = function (string $text): array {
     $out = [];
     $parts = explode(',', $text);
@@ -59,15 +60,24 @@ $nh3 = '10.0 g N2 -> g NH3; 1 mol N2 = 28.02 g N2; 1 mol N2 = 2 mol NH3; 1 mol N
 $metric = '2.5 km -> cm; 1 km = 1000 m; 1 m = 100 cm';
 $atoms = '3.01E23 atoms Fe -> g Fe; 1 mol Fe = 6.02E23 atoms Fe; 1 mol Fe = 55.85 g Fe';
 
-foreach (['6.02E23' => 6.02e23, '6.02 x 10^23' => 6.02e23, '6.02×10^(23)' => 6.02e23, '6.02*10^-4' => 6.02e-4, '10^3' => 1000.0,
-        '1,000' => 1000.0, '.5' => 0.5, '5.' => 5.0, '0' => null, '-3' => null, '2,5' => null, 'two' => null, '' => null] as $t => $v) {
+foreach (
+    ['6.02E23' => 6.02e23, '6.02 x 10^23' => 6.02e23, '6.02×10^(23)' => 6.02e23, '6.02*10^-4' => 6.02e-4, '10^3' => 1000.0,
+        '1,000' => 1000.0, '.5' => 0.5, '5.' => 5.0, '0' => null, '-3' => null, '2,5' => null, 'two' => null,
+        '' => null] as $t => $v
+) {
     $check("number $t", problem::number((string)$t), $v);
 }
-$check('pretty', array_map([problem::class, 'pretty'], ['g H2O', 'cm^3', 'mol Ca(NO3)2', 'mol SO4^2-', 'formula units Na2SO4', 'km']),
-    ['g H₂O', 'cm³', 'mol Ca(NO₃)₂', 'mol SO₄²⁻', 'formula units Na₂SO₄', 'km']);
+$check(
+    'pretty',
+    array_map([problem::class, 'pretty'], ['g H2O', 'cm^3', 'mol Ca(NO3)2', 'mol SO4^2-', 'formula units Na2SO4', 'km']),
+    ['g H₂O', 'cm³', 'mol Ca(NO₃)₂', 'mol SO₄²⁻', 'formula units Na₂SO₄', 'km']
+);
 $check('pretty number', problem::prettynumber('6.02E23'), '6.02 × 10²³');
-$check('answers', array_map(fn($t) => (new problem($t))->answertext(), [$stoich, $nh3, $metric, $atoms]),
-    ['71', '12.2', '2.5E5', '27.9']);
+$check(
+    'answers',
+    array_map(fn($t) => (new problem($t))->answertext(), [$stoich, $nh3, $metric, $atoms]),
+    ['71', '12.2', '2.5E5', '27.9']
+);
 
 foreach ([$stoich, $nh3, $metric, $atoms] as $t) {
     $p = new problem($t);
@@ -112,12 +122,16 @@ foreach ($cases as [$key, $text, $fraction, $codes]) {
 }
 $cards = new problem('2 km -> m; 1 km = 1000 m; not 1 km = 100 m');
 $check('cards', [array_map('count', $cards->cards()), $cards->answertext()], [['other' => 2], '2.0E3']);
-$check('kinds of cards', array_map('count', (new problem("$nh3; not 2 mol N2 = 1 mol NH3"))->cards()), ['molarmass' => 2, 'ratio' => 2]);
+$cards = (new problem("$nh3; not 2 mol N2 = 1 mol NH3"))->cards();
+$check('kinds of cards', array_map('count', $cards), ['molarmass' => 2, 'ratio' => 2]);
 problem::$words = ['formula units' => 'unidades fórmula'];
 $check('words', problem::pretty('formula units NaCl2'), 'unidades fórmula NaCl₂');
 problem::$words = [];
-foreach (['2 km -> m; 1 km = 1000 m; not 2 km = 2000 m' => 'notwrong', '2 km' => 'arrow', 'km -> m; 1 km = 1000 m' => 'quantity', '2 km -> m' => 'path', '2 km -> m; 1 km' => 'fact',
-        '2 km -> cm; 1 km = 1000 m; 1 m = 100 cm; 1 km = 10 cm' => 'conflict'] as $text => $code) {
+foreach (
+    ['2 km -> m; 1 km = 1000 m; not 2 km = 2000 m' => 'notwrong', '2 km' => 'arrow',
+        'km -> m; 1 km = 1000 m' => 'quantity', '2 km -> m' => 'path', '2 km -> m; 1 km' => 'fact',
+        '2 km -> cm; 1 km = 1000 m; 1 m = 100 cm; 1 km = 10 cm' => 'conflict'] as $text => $code
+) {
     try {
         new problem($text);
         $got = '';

@@ -13,6 +13,7 @@
 //
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
 namespace qtype_factorlabel\local;
 
 /**
@@ -195,7 +196,8 @@ class problem {
      * @return string
      */
     public static function prettynumber(string $text): string {
-        if (self::number($text) !== null && preg_match('/^([\d.,]+)\s*(?:E|[x×*]\s*10\^?)[({]?\+?([-−]?\d+)[)}]?$/iu', trim($text), $m)) {
+        $pattern = '/^([\d.,]+)\s*(?:E|[x×*]\s*10\^?)[({]?\+?([-−]?\d+)[)}]?$/iu';
+        if (self::number($text) !== null && preg_match($pattern, trim($text), $m)) {
             return $m[1] . ' × ' . str_replace('x ', '', self::pretty('x 10^' . $m[2]));
         }
         return $text;

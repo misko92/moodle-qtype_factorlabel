@@ -33,7 +33,7 @@ $string['bottom'] = 'bottom';
 $string['cards'] = 'How students build the setup';
 $string['cards_help'] = '**Type the numbers and choose the units**: students come up with every conversion themselves.
 
-**Tap conversion cards**: the facts of the problem are cards. Students choose the right ones, put them in order and turn them over. Add wrong cards with `not`, like `not 1 mol N2 = 14.01 g N2`.';
+**Tap conversion cards**: the facts of the problem are cards. Students choose the right ones, put them in order and turn them over. Add wrong cards with "not", like "not 1 mol N2 = 14.01 g N2".';
 $string['cards_tap'] = 'Tap conversion cards';
 $string['cards_type'] = 'Type the numbers and choose the units';
 $string['choose'] = 'unit';
@@ -115,13 +115,13 @@ $string['privacy:metadata'] = 'The conversion setup question type does not store
 $string['problems'] = 'Problems';
 $string['problems_help'] = 'One problem per line. Each student gets one line at random.
 
-`8.0 g H2 -> g H2O; 1 mol H2 = 2.02 g H2; 2 mol H2 = 2 mol H2O; 1 mol H2O = 18.02 g H2O; also g O2, mol O2 | 2H2 + O2 -> 2H2O`
+"8.0 g H2 -> g H2O; 1 mol H2 = 2.02 g H2; 2 mol H2 = 2 mol H2O; 1 mol H2O = 18.02 g H2O; also g O2, mol O2 | 2H2 + O2 -> 2H2O"
 
-* First what is given, `->`, and the unit of the answer.
+* First what is given, "->", and the unit of the answer.
 * Then the facts that connect them. Any setup that agrees with the facts is right, in any order.
-* `also` adds units to choose from that are not needed.
-* `not 1 mol H2 = 1.01 g H2` is a wrong card, for questions with cards.
-* Text after `|` is the note.
+* "also" adds units to choose from that are not needed.
+* "not 1 mol H2 = 1.01 g H2" is a wrong card, for questions with cards.
+* Text after "|" is the note.
 
 In the question text, {given}, {target}, {targetsubstance}, {answer} and {note} are filled in from the line.';
 $string['regradeissuenumversions'] = 'The number of versions has changed.';

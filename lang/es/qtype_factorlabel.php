@@ -33,7 +33,7 @@ $string['bottom'] = 'abajo';
 $string['cards'] = 'Cómo construyen el planteamiento los estudiantes';
 $string['cards_help'] = '**Escribir los números y elegir las unidades**: los estudiantes piensan cada conversión por su cuenta.
 
-**Tocar tarjetas de conversión**: los datos del problema son tarjetas. Los estudiantes eligen las correctas, las ponen en orden y las voltean. Agrega tarjetas incorrectas con `not`, como `not 1 mol N2 = 14.01 g N2`.';
+**Tocar tarjetas de conversión**: los datos del problema son tarjetas. Los estudiantes eligen las correctas, las ponen en orden y las voltean. Agrega tarjetas incorrectas con "not", como "not 1 mol N2 = 14.01 g N2".';
 $string['cards_tap'] = 'Tocar tarjetas de conversión';
 $string['cards_type'] = 'Escribir los números y elegir las unidades';
 $string['choose'] = 'unidad';
@@ -115,13 +115,13 @@ $string['privacy:metadata'] = 'El tipo de pregunta de planteamiento de conversio
 $string['problems'] = 'Problemas';
 $string['problems_help'] = 'Un problema por línea. Cada estudiante recibe una línea al azar.
 
-`8.0 g H2 -> g H2O; 1 mol H2 = 2.02 g H2; 2 mol H2 = 2 mol H2O; 1 mol H2O = 18.02 g H2O; also g O2, mol O2 | 2H2 + O2 -> 2H2O`
+"8.0 g H2 -> g H2O; 1 mol H2 = 2.02 g H2; 2 mol H2 = 2 mol H2O; 1 mol H2O = 18.02 g H2O; also g O2, mol O2 | 2H2 + O2 -> 2H2O"
 
-* Primero lo que se da, `->` y la unidad de la respuesta.
+* Primero lo que se da, "->" y la unidad de la respuesta.
 * Después los datos que los conectan. Cualquier planteamiento que coincida con los datos es correcto, en cualquier orden.
-* `also` agrega unidades para elegir que no se necesitan.
-* `not 1 mol H2 = 1.01 g H2` es una tarjeta incorrecta, para preguntas con tarjetas.
-* El texto después de `|` es la nota.
+* "also" agrega unidades para elegir que no se necesitan.
+* "not 1 mol H2 = 1.01 g H2" es una tarjeta incorrecta, para preguntas con tarjetas.
+* El texto después de "|" es la nota.
 
 En el texto de la pregunta, {given}, {target}, {targetsubstance}, {answer} y {note} se llenan con los datos de la línea.';
 $string['regradeissuenumversions'] = 'El número de versiones ha cambiado.';

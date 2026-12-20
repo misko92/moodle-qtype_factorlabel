@@ -37,7 +37,8 @@ use qtype_factorlabel\local\problem;
  */
 class qtype_factorlabel_question extends question_graded_automatically {
     /** @var string[] The kinds of mistakes, for the response analysis. Each one is the code of a hint, see problem::grade(). */
-    const CLASSES = ['upsidedown', 'swapped', 'ratio', 'ratioswapped', 'molarmass', 'avogadro', 'fact', 'bigstep', 'gap', 'continue',
+    const CLASSES = ['upsidedown', 'swapped', 'ratio', 'ratioswapped', 'molarmass', 'avogadro', 'fact', 'bigstep',
+        'gap', 'continue',
         'extra', 'nocancel', 'unrelated', 'same', 'incomplete', 'number', 'nofractions', 'calculate', 'noanswer', 'answernumber'];
 
     /** @var string The problems, one version per line, see problem. */
